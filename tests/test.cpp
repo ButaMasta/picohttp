@@ -10,7 +10,7 @@ int main() {
            .add_header("Host", "discord.com")
            .add_header("Authorization", "Bot EXAMPLE_TOKEN")
            .add_header("Content-Type", "application/json")
-           .add_header("Content-Length", "35") 
+           .add_header("Content-Length", 35) 
            .set_body(my_json_payload);
 
     if (builder.is_valid()) {
