@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstring>
 #include <charconv>
+#include <string_view>
 
 template <size_t MaxBytes>
 class HttpRequestBuilder {
@@ -56,6 +57,14 @@ public:
         append("\r\n");
         if (body != nullptr) {
             append(body);
+        }
+        return *this;
+    }
+
+    HttpRequestBuilder& set_body(std::string_view body) {
+        append("\r\n");
+        if (!body.empty()) {
+            append(body.data(), body.length());
         }
         return *this;
     }
